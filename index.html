@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="si">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#35171a">
+  <meta name="description" content="A beautiful, step-by-step dessert chocolate cake recipe in Sinhala, Tamil and English.">
+  <title>Dessert Chocolate Cake | THE QUEEN OF CAKE'S ACADEMY</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #32191b;
+      --muted: #796a66;
+      --wine: #6b292b;
+      --rose: #a64e4d;
+      --cream: #fffaf4;
+      --paper: #fffdf9;
+      --line: #eee3d9;
+      --gold: #d7a663;
+      --shadow: 0 18px 50px #44221a12;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: "Noto Sans Sinhala", "Noto Sans Tamil", "Segoe UI", Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    button { font: inherit; }
+    .topbar {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 76px;
+      padding: 10px max(5vw, calc((100vw - 1200px) / 2));
+      border-bottom: 1px solid #ffffff24;
+      background: #35171af2;
+      color: white;
+      backdrop-filter: blur(14px);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img {
+      width: 48px;
+      height: 48px;
+      border: 1px solid #ffffff50;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .brand-name { font-family: Georgia, serif; font-size: 15px; font-weight: 700; line-height: 1.2; }
+    .brand-sub { margin-top: 4px; color: #e8cbc0; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+    .language-picker { display: flex; gap: 5px; padding: 4px; border: 1px solid #ffffff30; border-radius: 999px; }
+    .language-picker button {
+      padding: 7px 12px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #f3e5dc;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .language-picker button[aria-pressed="true"] { background: #fff6ec; color: var(--wine); font-weight: 700; }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 520px;
+      place-items: center;
+      overflow: hidden;
+      background: #381b1d;
+      color: white;
+      text-align: center;
+    }
+    .hero::before {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #251213c9, #2915146b 55%, #241312a8),
+        url("https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=2000&q=85") center 48% / cover;
+      content: "";
+    }
+    .hero-inner { position: relative; width: min(820px, 90%); padding: 70px 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #f5d9ae;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before, .eyebrow::after { width: 28px; height: 1px; background: var(--gold); content: ""; }
+    h1 { margin: 17px 0 12px; font-family: Georgia, "Noto Serif Sinhala", serif; font-size: clamp(42px, 7vw, 76px); line-height: 1.13; }
+    .hero-description { max-width: 660px; margin: 0 auto; color: #f7e9e1; font-size: clamp(15px, 2vw, 18px); }
+    .byline { margin: 22px 0 0; color: #f1c994; font-size: 14px; font-weight: 600; letter-spacing: .04em; }
+    .scroll-link {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 11px 22px;
+      border: 1px solid #f4d5b3a8;
+      border-radius: 999px;
+      color: white;
+      text-decoration: none;
+      transition: background .2s, color .2s;
+    }
+    .scroll-link:hover { background: white; color: var(--wine); }
+
+    main { width: min(1120px, 90%); margin: 0 auto; padding: 58px 0 76px; }
+    .intro { max-width: 720px; margin: 0 auto 38px; color: var(--muted); text-align: center; }
+    .intro p { margin: 0; }
+    .recipe-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: start; gap: 30px; }
+    .recipe-content { min-width: 0; }
+    .recipe-card, .side-card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .recipe-card { margin-bottom: 24px; overflow: hidden; }
+    .section-heading { display: flex; align-items: center; gap: 14px; padding: 25px 28px 18px; }
+    .section-number {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      place-items: center;
+      border-radius: 50%;
+      background: #f8ece5;
+      color: var(--wine);
+      font-family: Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+    }
+    h2 { margin: 0; font-family: Georgia, "Noto Serif Sinhala", serif; font-size: clamp(21px, 3vw, 27px); line-height: 1.35; }
+    .section-subtitle { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+    .section-photo { width: 100%; height: 210px; object-fit: cover; background: #ead9cc; }
+    .card-body { padding: 8px 28px 28px; }
+    h3 { margin: 18px 0 12px; font-size: 17px; }
+    .ingredient-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; margin: 0; padding: 0; list-style: none; }
+    .ingredient-list li { min-width: 0; }
+    .ingredient {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: #51403c;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .ingredient input { width: 17px; height: 17px; flex: 0 0 17px; margin: 4px 0 0; accent-color: var(--rose); cursor: pointer; }
+    .ingredient input:checked + span { color: #9c8d86; text-decoration: line-through; }
+    .steps { display: grid; gap: 13px; margin: 0; padding: 0; list-style: none; counter-reset: recipe-step; }
+    .steps li { position: relative; min-height: 34px; padding-left: 43px; color: #51403c; font-size: 14px; counter-increment: recipe-step; }
+    .steps li::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border-radius: 50%;
+      background: #f7eee7;
+      color: var(--wine);
+      content: counter(recipe-step);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .note { margin-top: 19px; padding: 13px 15px; border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0; background: #fff5e8; color: #6e5031; font-size: 13px; }
+
+    .sidebar { position: sticky; top: 98px; display: grid; gap: 18px; }
+    .side-card { padding: 22px; }
+    .side-title { margin: 0 0 15px; font-family: Georgia, "Noto Serif Sinhala", serif; font-size: 20px; }
+    .quick-fact { display: flex; align-items: flex-start; gap: 11px; padding: 11px 0; border-top: 1px solid var(--line); color: #604d47; font-size: 13px; }
+    .fact-icon { font-size: 18px; }
+    .quick-fact strong { display: block; color: var(--ink); font-size: 14px; }
+    .side-photo { width: 100%; height: 160px; margin-bottom: 12px; border-radius: 12px; object-fit: cover; }
+    .tip { margin: 0; color: var(--muted); font-size: 13px; }
+    .finish {
+      padding: 34px 22px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #542023, #843b39);
+      color: white;
+      text-align: center;
+    }
+    .finish-mark { font-size: 30px; }
+    .finish h2 { margin: 7px 0; font-size: 25px; }
+    .finish p { margin: 0; color: #f5dfd6; font-size: 14px; }
+    footer { padding: 25px 5%; background: #2b1517; color: #ead8cf; text-align: center; font-size: 12px; }
+    footer img { width: 38px; height: 38px; margin-bottom: 7px; border: 1px solid #ffffff40; border-radius: 50%; object-fit: cover; vertical-align: middle; }
+    footer p { margin: 2px 0; }
+    .footer-credit { color: #e2bd91; }
+
+    @media (max-width: 820px) {
+      .recipe-layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .finish { grid-column: 1 / -1; }
+    }
+    @media (max-width: 560px) {
+      .topbar { min-height: 66px; padding: 8px 4%; }
+      .brand { gap: 8px; }
+      .brand img { width: 40px; height: 40px; }
+      .brand-name { max-width: 150px; font-size: 12px; }
+      .brand-sub { font-size: 8px; }
+      .language-picker { gap: 1px; }
+      .language-picker button { padding: 6px 8px; font-size: 11px; }
+      .hero { min-height: 470px; }
+      main { width: 92%; padding-top: 40px; }
+      .section-heading { padding: 20px 18px 14px; }
+      .card-body { padding: 6px 18px 22px; }
+      .ingredient-list { grid-template-columns: 1fr; }
+      .section-photo { height: 180px; }
+      .sidebar { grid-template-columns: 1fr; }
+      .finish { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="THE QUEEN OF CAKE'S ACADEMY">
+      <img src="assets/academy-logo.jpeg" alt="THE QUEEN OF CAKE'S ACADEMY logo">
+      <span>
+        <span class="brand-name">THE QUEEN OF CAKE'S ACADEMY</span>
+        <span class="brand-sub">Learn · Bake · Create</span>
+      </span>
+    </a>
+    <nav class="language-picker" aria-label="Choose language">
+      <button type="button" data-language="si" aria-pressed="true">සිංහල</button>
+      <button type="button" data-language="ta" aria-pressed="false">தமிழ்</button>
+      <button type="button" data-language="en" aria-pressed="false">English</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow" id="eyebrow"></span>
+      <h1 id="page-title"></h1>
+      <p class="hero-description" id="hero-description"></p>
+      <p class="byline">By DR. ISHARA DIYAGAMA</p>
+      <a class="scroll-link" href="#recipe" id="start-link"></a>
+    </div>
+  </section>
+
+  <main id="recipe">
+    <div class="intro"><p id="intro-copy"></p></div>
+    <div class="recipe-layout">
+      <div class="recipe-content" id="recipe-sections"></div>
+      <aside class="sidebar">
+        <section class="side-card">
+          <h2 class="side-title" id="quick-title"></h2>
+          <div id="quick-facts"></div>
+        </section>
+        <section class="side-card">
+          <img class="side-photo" src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80" alt="Chocolate dessert decorated with chocolate">
+          <h2 class="side-title" id="tip-title"></h2>
+          <p class="tip" id="tip-copy"></p>
+        </section>
+        <section class="finish">
+          <div class="finish-mark">🍰</div>
+          <h2 id="finish-title"></h2>
+          <p id="finish-copy"></p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <img src="assets/academy-logo.jpeg" alt="">
+    <p>THE QUEEN OF CAKE'S ACADEMY</p>
+    <p class="footer-credit">Recipe by DR. ISHARA DIYAGAMA</p>
+  </footer>
+
+  <script>
+    const recipes = {
+      si: {
+        lang: "si",
+        eyebrow: "විශේෂ ඩෙසර්ට් වට්ටෝරුව",
+        title: "ඩෙසර්ට් චොකලට් කේක්",
+        description: "චොකලට් රසයට කැමති හැමෝටම රසවත්, මෘදු සහ ක්‍රීම් ගතියෙන් යුත් ඩෙසර්ට් චොකලට් කේක් එකක් ගෙදරදීම සාදා ගනිමු. ❤️",
+        start: "වට්ටෝරුව බලන්න ↓",
+        intro: "පියවරෙන් පියවර අනුගමනය කර රසවත් චොකලට් කේක් ලේයර්, මිල්කි සෝස් සහ ක්‍රීම් ෆ්‍රොස්ටින් එකතු කර ඔබේම ඩෙසර්ට් එක සකස් කරගන්න.",
+        quick: "වට්ටෝරුව ගැන",
+        facts: [["🍫", "කේක් බැටර්", "500g කේක් තැටිය"], ["🔥", "බේක් කිරීම", "180°C · විනාඩි 45ක් පමණ"], ["🍨", "සකස් කිරීම", "ලේයර් කර, සෝස් සහ ෆ්‍රොස්ටින් එක් කරන්න"]],
+        tipTitle: "රසවත් ප්‍රතිඵලයක් සඳහා",
+        tip: "සෝස් එක තරමක් ඝනව තබාගන්න. ලේයර් සැකසීමට පෙර බේක් කළ කේක් එක හොඳින් නිවාගන්න.",
+        finishTitle: "රස විඳින්න සූදානම්!",
+        finish: "ක්‍රීම් ගතියෙන් පිරුණු ඔබේ චොකලට් ඩෙසර්ට් එක ආදරයෙන් රස විඳින්න. ❤️",
+        sections: [
+          { title: "කේක් බැටර්", subtitle: "Cake Batter", photo: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1100&q=80", ingredientsTitle: "අවශ්‍ය ද්‍රව්‍ය", ingredients: ["කොකෝවා පවුඩර් 15g", "කුඩු කරගත් සීනි 80g", "බටර් 100g", "හලාගත් පාන් පිටි 100g", "බේකින් පවුඩර් තේ හැඳි 1", "වැනිලා තේ හැඳි 2", "කෝපි කුඩු 5g", "බිත්තර සුදු මද 2", "බිත්තර කහ මද 2"], methodTitle: "සාදා ගන්නා ආකාරය", steps: ["බිත්තර සුදු මද දෙක තද වනතුරු හොඳින් බීට් කර පැත්තකින් තබාගන්න.", "වෙනත් බඳුනක සීනි සහ බිත්තර කහ මද ක්‍රීම් ගතියක් ලැබෙනතුරු බීට් කරන්න.", "බටර්වලට කොකෝවා පවුඩර් සහ කෝපි කුඩු එකතු කර හොඳින් කලවම් කරන්න.", "බීට් කළ සුදු මදවලට සීනි සහ කහ මද මිශ්‍රණය එක් කර මෘදු ලෙස කලවම් කරන්න.", "කොකෝවා, කෝපි සහ බටර් මිශ්‍රණය එකතු කර කලවම් කරන්න.", "වැනිලා එකතු කරන්න.", "බේකින් පවුඩර් සහ හලාගත් පාන් පිටි එකතු කර බැටර් එක සකස් කරන්න.", "බැටර් එක 500g කේක් තැටියකට දමා 180°C උෂ්ණත්වයෙන් විනාඩි 45ක් පමණ බේක් කරන්න."] },
+          { title: "චොකලට් මිල්කි සෝස්", subtitle: "Chocolate Milky Sauce", photo: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1100&q=80", ingredientsTitle: "අවශ්‍ය ද්‍රව්‍ය", ingredients: ["ඩාර්ක් චොකලට් 150g", "කිරි 50ml", "වැනිලා තේ හැඳි 1", "ස්ට්‍රෝබෙරි එසන්ස් බිංදු කිහිපයක්"], methodTitle: "සාදා ගන්නා ආකාරය", steps: ["කිරි 50ml පමණ හොඳින් රත් කරගන්න.", "ඩාර්ක් චොකලට් එකතු කර දියවන තුරු කලවම් කරන්න.", "වැනිලා සහ ස්ට්‍රෝබෙරි එසන්ස් බිංදු කිහිපයක් එකතු කරන්න.", "හොඳින් කලවම් කර ඝනකම සහිත චොකලට් සෝස් එකක් සකස් කරගන්න."], note: "සෝස් එක ඉතා දියාරු නොවී තරමක් ඝනව තිබිය යුතුයි. අවශ්‍ය නම් තවත් චොකලට් එකතු කරගන්න." },
+          { title: "චොකලට් ෆ්‍රොස්ටින්", subtitle: "Chocolate Frosting", photo: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1100&q=80", ingredientsTitle: "අවශ්‍ය ද්‍රව්‍ය", ingredients: ["විපිං ක්‍රීම් පවුඩර් 100g", "අයිසිං ෂුගර් 150g", "නැවුම් කිරි තේ හැඳි 3", "වැනිලා තේ හැඳි 2", "චොකලට් සෝස් මේස හැන්දක් පමණ", "කජු සහ ආමන්ඩ්", "චොකලට් චිප්ස්", "කපාගත් චොකලට් කැබලි"], methodTitle: "සාදා ගන්නා ආකාරය", steps: ["විපිං ක්‍රීම් පවුඩර් පැකට්ටුවේ උපදෙස් අනුව සකස් කර ක්‍රීම් ගතියට බීට් කරන්න.", "අයිසිං ෂුගර් එකතු කරන්න.", "නැවුම් කිරි සහ වැනිලා එකතු කර හොඳින් කලවම් කරන්න.", "කැමති ප්‍රමාණයට චොකලට් සෝස් එකතු කරන්න.", "කජු, ආමන්ඩ්, චොකලට් චිප්ස් සහ කපාගත් චොකලට් එක් කර ෆ්‍රොස්ටින් එක සකස් කරන්න."] },
+          { title: "ඩෙසර්ට් එක සකස් කිරීම", subtitle: "Assembling the Dessert", photo: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1100&q=80", ingredientsTitle: "ලේයර් සඳහා", ingredients: ["සම්පූර්ණයෙන් නිවාගත් බේක් කළ කේක්", "චොකලට් මිල්කි සෝස්", "චොකලට් ෆ්‍රොස්ටින්", "චොකලට් චිප්ස්, කජු සහ ආමන්ඩ්"], methodTitle: "අතුරන ආකාරය", steps: ["බේක් කළ කේක් එක හොඳින් නිවාගන්න.", "කේක් එක ලේයර් 3කට කපා, එක් එක් ලේයර් එකෙන් කුඩා රවුම් කපාගන්න.", "ඉතිරි කේක් කැබලි කුඩු කර වෙනම තබාගන්න.", "වීදුරු හෝ ඩෙසර්ට් බඳුනක පතුලට චොකලට් මිල්කි සෝස් දමන්න.", "උඩින් කේක් රවුම් කැබලි අතුරා චොකලට් ෆ්‍රොස්ටින් තට්ටුවක් දමන්න.", "සෝස්, කේක් සහ ෆ්‍රොස්ටින් මාරුවෙන් මාරුවට තට්ටු ලෙස අතුරන්න.", "අවසානයේ චොකලට් චිප්ස්, කජු, ආමන්ඩ් සහ කේක් කුඩු යොදා අලංකාර කරන්න."] }
+        ]
+      },
+      ta: {
+        lang: "ta",
+        eyebrow: "சிறப்பு இனிப்பு செய்முறை",
+        title: "சாக்லேட் டெசர்ட் கேக்",
+        description: "சாக்லேட் விரும்பும் அனைவருக்கும் மென்மையான, கிரீமியான சுவையான டெசர்ட் சாக்லேட் கேக்கை வீட்டிலேயே செய்வோம். ❤️",
+        start: "செய்முறையைப் பார்க்க ↓",
+        intro: "படிப்படியான வழிமுறைகளைப் பின்பற்றி கேக் அடுக்குகள், மில்கி சாஸ் மற்றும் கிரீமி ஃப்ராஸ்டிங் சேர்த்து உங்கள் இனிப்பைத் தயாரிக்கவும்.",
+        quick: "செய்முறை விவரம்",
+        facts: [["🍫", "கேக் கலவை", "500g கேக் பாத்திரம்"], ["🔥", "சுடும் நேரம்", "180°C · சுமார் 45 நிமிடங்கள்"], ["🍨", "தயாரிக்கும் முறை", "அடுக்குகளாக அமைத்து சாஸ், ஃப்ராஸ்டிங் சேர்க்கவும்"]],
+        tipTitle: "சிறந்த சுவைக்கான குறிப்பு",
+        tip: "சாஸை சற்று கெட்டியாக வைத்துக்கொள்ளுங்கள். அடுக்குகளாக அமைப்பதற்கு முன் கேக்கை முழுமையாக ஆறவிடுங்கள்.",
+        finishTitle: "சுவைக்கத் தயார்!",
+        finish: "கிரீமியான உங்கள் சாக்லேட் இனிப்பை அன்புடன் ருசியுங்கள். ❤️",
+        sections: [
+          { title: "கேக் கலவை", subtitle: "Cake Batter", photo: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1100&q=80", ingredientsTitle: "தேவையான பொருட்கள்", ingredients: ["கோகோ பவுடர் 15g", "பொடித்த சர்க்கரை 80g", "வெண்ணெய் 100g", "சலித்த மைதா 100g", "பேக்கிங் பவுடர் 1 தேக்கரண்டி", "வெண்ணிலா 2 தேக்கரண்டி", "காபி தூள் 5g", "முட்டையின் வெள்ளைக்கரு 2", "முட்டையின் மஞ்சள் கரு 2"], methodTitle: "செய்முறை", steps: ["முட்டையின் வெள்ளைக்கருவை நன்றாகக் கெட்டியாகும் வரை அடித்து தனியாக வைக்கவும்.", "வேறு பாத்திரத்தில் சர்க்கரை மற்றும் மஞ்சள் கருவை கிரீமியாகும் வரை அடிக்கவும்.", "வெண்ணெயில் கோகோ பவுடர் மற்றும் காபி தூள் சேர்த்துக் கலக்கவும்.", "அடித்த வெள்ளைக்கருவுடன் சர்க்கரை-மஞ்சள் கரு கலவையைச் சேர்த்து மெதுவாகக் கலக்கவும்.", "கோகோ, காபி, வெண்ணெய் கலவையைச் சேர்த்துக் கலக்கவும்.", "வெண்ணிலா சேர்க்கவும்.", "பேக்கிங் பவுடர் மற்றும் சலித்த மைதா சேர்த்து கேக் கலவையைத் தயாரிக்கவும்.", "கலவையை 500g கேக் பாத்திரத்தில் ஊற்றி 180°C-ல் சுமார் 45 நிமிடங்கள் சுடவும்."] },
+          { title: "சாக்லேட் மில்கி சாஸ்", subtitle: "Chocolate Milky Sauce", photo: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1100&q=80", ingredientsTitle: "தேவையான பொருட்கள்", ingredients: ["டார்க் சாக்லேட் 150g", "பால் 50ml", "வெண்ணிலா 1 தேக்கரண்டி", "சில துளிகள் ஸ்ட்ராபெரி எசன்ஸ்"], methodTitle: "செய்முறை", steps: ["சுமார் 50ml பாலை நன்றாகச் சூடாக்கவும்.", "டார்க் சாக்லேட் சேர்த்து உருகும் வரை கலக்கவும்.", "வெண்ணிலா மற்றும் சில துளிகள் ஸ்ட்ராபெரி எசன்ஸ் சேர்க்கவும்.", "நன்றாகக் கலந்து கெட்டியான சாக்லேட் சாஸ் தயாரிக்கவும்."], note: "சாஸ் மிகவும் நீர்த்ததாக இல்லாமல் சற்று கெட்டியாக இருக்க வேண்டும். தேவைப்பட்டால் மேலும் சாக்லேட் சேர்க்கவும்." },
+          { title: "சாக்லேட் ஃப்ராஸ்டிங்", subtitle: "Chocolate Frosting", photo: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1100&q=80", ingredientsTitle: "தேவையான பொருட்கள்", ingredients: ["விப்பிங் கிரீம் பவுடர் 100g", "ஐசிங் சுகர் 150g", "புதிய பால் 3 தேக்கரண்டி", "வெண்ணிலா 2 தேக்கரண்டி", "சுமார் 1 மேசைக்கரண்டி சாக்லேட் சாஸ்", "முந்திரி மற்றும் பாதாம்", "சாக்லேட் சிப்ஸ்", "நறுக்கிய சாக்லேட் துண்டுகள்"], methodTitle: "செய்முறை", steps: ["பொட்டல வழிமுறையின்படி விப்பிங் கிரீம் பவுடரைத் தயாரித்து கிரீமியாக அடிக்கவும்.", "ஐசிங் சுகர் சேர்க்கவும்.", "புதிய பால் மற்றும் வெண்ணிலா சேர்த்து நன்றாகக் கலக்கவும்.", "விருப்பமான அளவு சாக்லேட் சாஸ் சேர்க்கவும்.", "முந்திரி, பாதாம், சாக்லேட் சிப்ஸ் மற்றும் நறுக்கிய சாக்லேட் சேர்த்து ஃப்ராஸ்டிங் தயாரிக்கவும்."] },
+          { title: "டெசர்ட்டை அடுக்குதல்", subtitle: "Assembling the Dessert", photo: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1100&q=80", ingredientsTitle: "அடுக்குவதற்குத் தேவையானவை", ingredients: ["முழுமையாக ஆறிய கேக்", "சாக்லேட் மில்கி சாஸ்", "சாக்லேட் ஃப்ராஸ்டிங்", "சாக்லேட் சிப்ஸ், முந்திரி மற்றும் பாதாம்"], methodTitle: "அடுக்குவது எப்படி", steps: ["சுட்ட கேக்கை முழுமையாக ஆறவிடவும்.", "கேக்கை 3 அடுக்குகளாக வெட்டி, ஒவ்வொரு அடுக்கிலிருந்தும் சிறிய வட்டங்களை வெட்டவும்.", "மீதமுள்ள கேக் துண்டுகளைப் பொடித்து தனியாக வைக்கவும்.", "கண்ணாடி அல்லது டெசர்ட் பாத்திரத்தின் அடியில் சாக்லேட் மில்கி சாஸ் ஊற்றவும்.", "கேக் வட்டங்களை அடுக்கி, அதன் மேல் சாக்லேட் ஃப்ராஸ்டிங் பரப்பவும்.", "சாஸ், கேக் அடுக்குகள், ஃப்ராஸ்டிங் ஆகியவற்றை மாறிமாறி அடுக்கவும்.", "இறுதியில் சாக்லேட் சிப்ஸ், முந்திரி, பாதாம் மற்றும் கேக் தூள் கொண்டு அலங்கரிக்கவும்."] }
+        ]
+      },
+      en: {
+        lang: "en",
+        eyebrow: "A special dessert recipe",
+        title: "Dessert Chocolate Cake",
+        description: "Make a delicious, soft and creamy chocolate dessert cake at home for everyone who loves chocolate. ❤️",
+        start: "Explore the recipe ↓",
+        intro: "Follow each step to layer rich chocolate cake with milky chocolate sauce and creamy frosting for a delightful dessert.",
+        quick: "Recipe at a glance",
+        facts: [["🍫", "Cake batter", "For a 500g cake tin"], ["🔥", "Baking", "180°C · about 45 minutes"], ["🍨", "Assembly", "Layer cake, sauce and frosting"]],
+        tipTitle: "For the best result",
+        tip: "Keep the sauce fairly thick. Let the baked cake cool completely before cutting and layering.",
+        finishTitle: "Ready to enjoy!",
+        finish: "Enjoy your rich, creamy chocolate dessert with love. ❤️",
+        sections: [
+          { title: "Cake Batter", subtitle: "Rich chocolate cake base", photo: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1100&q=80", ingredientsTitle: "Ingredients", ingredients: ["Cocoa powder 15g", "Icing sugar 80g", "Butter 100g", "Sifted flour 100g", "Baking powder 1 tsp", "Vanilla 2 tsp", "Coffee powder 5g", "Egg whites 2", "Egg yolks 2"], methodTitle: "Method", steps: ["Beat the two egg whites until stiff peaks form; set aside.", "In another bowl, beat the sugar and egg yolks until creamy.", "Mix the cocoa powder and coffee powder into the butter.", "Gently fold the sugar and yolk mixture into the beaten egg whites.", "Add the cocoa, coffee and butter mixture and combine.", "Stir in the vanilla.", "Add the baking powder and sifted flour, then mix to make the batter.", "Pour into a 500g cake tin and bake at 180°C for about 45 minutes."] },
+          { title: "Chocolate Milky Sauce", subtitle: "Smooth and rich chocolate sauce", photo: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1100&q=80", ingredientsTitle: "Ingredients", ingredients: ["Dark chocolate 150g", "Milk 50ml", "Vanilla 1 tsp", "A few drops of strawberry essence"], methodTitle: "Method", steps: ["Heat about 50ml of milk.", "Add the dark chocolate and stir until melted.", "Add the vanilla and a few drops of strawberry essence.", "Mix well to make a thick chocolate sauce."], note: "The sauce should be fairly thick, not runny. Add a little more chocolate if needed." },
+          { title: "Chocolate Frosting", subtitle: "Creamy chocolate frosting", photo: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1100&q=80", ingredientsTitle: "Ingredients", ingredients: ["Whipping cream powder 100g", "Icing sugar 150g", "Fresh milk 3 tsp", "Vanilla 2 tsp", "About 1 tbsp chocolate sauce", "Cashews and almonds", "Chocolate chips", "Chopped chocolate pieces"], methodTitle: "Method", steps: ["Prepare and beat the whipping cream powder according to the packet instructions until creamy.", "Add the icing sugar.", "Add the fresh milk and vanilla, then mix well.", "Add chocolate sauce to taste.", "Fold in cashews, almonds, chocolate chips and chopped chocolate to finish the frosting."] },
+          { title: "Assembling the Dessert", subtitle: "Layer, decorate and serve", photo: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1100&q=80", ingredientsTitle: "For layering", ingredients: ["Baked cake, completely cooled", "Chocolate milky sauce", "Chocolate frosting", "Chocolate chips, cashews and almonds"], methodTitle: "How to assemble", steps: ["Allow the baked cake to cool completely.", "Cut the cake into 3 layers, then cut small circles from each layer.", "Crumble the leftover cake pieces and set aside.", "Spoon some chocolate milky sauce into the bottom of a glass or dessert bowl.", "Add cake circles, then spread a layer of chocolate frosting.", "Continue layering the sauce, cake and frosting in turn.", "Decorate with chocolate chips, cashews, almonds and cake crumbs."] }
+        ]
+      }
+    };
+
+    const labels = {
+      si: { ingredients: "අවශ්‍ය ද්‍රව්‍ය", method: "සාදා ගන්නා ආකාරය", note: "විශේෂ සටහන: " },
+      ta: { ingredients: "தேவையான பொருட்கள்", method: "செய்முறை", note: "குறிப்பு: " },
+      en: { ingredients: "Ingredients", method: "Method", note: "Note: " }
+    };
+
+    function render(language) {
+      const recipe = recipes[language];
+      document.documentElement.lang = recipe.lang;
+      document.title = `${recipe.title} | THE QUEEN OF CAKE'S ACADEMY`;
+      document.getElementById("eyebrow").textContent = recipe.eyebrow;
+      document.getElementById("page-title").textContent = recipe.title;
+      document.getElementById("hero-description").textContent = recipe.description;
+      document.getElementById("start-link").textContent = recipe.start;
+      document.getElementById("intro-copy").textContent = recipe.intro;
+      document.getElementById("quick-title").textContent = recipe.quick;
+      document.getElementById("tip-title").textContent = recipe.tipTitle;
+      document.getElementById("tip-copy").textContent = recipe.tip;
+      document.getElementById("finish-title").textContent = recipe.finishTitle;
+      document.getElementById("finish-copy").textContent = recipe.finish;
+
+      document.getElementById("quick-facts").innerHTML = recipe.facts.map(([icon, title, detail]) =>
+        `<div class="quick-fact"><span class="fact-icon">${icon}</span><span><strong>${title}</strong>${detail}</span></div>`
+      ).join("");
+
+      document.getElementById("recipe-sections").innerHTML = recipe.sections.map((section, index) => `
+        <section class="recipe-card">
+          <div class="section-heading">
+            <span class="section-number">${index + 1}</span>
+            <div><h2>${section.title}</h2><p class="section-subtitle">${section.subtitle}</p></div>
+          </div>
+          <img class="section-photo" src="${section.photo}" alt="${section.title}" loading="lazy">
+          <div class="card-body">
+            <h3>${section.ingredientsTitle || labels[language].ingredients}</h3>
+            <ul class="ingredient-list">${section.ingredients.map(item => `<li><label class="ingredient"><input type="checkbox"><span>${item}</span></label></li>`).join("")}</ul>
+            <h3>${section.methodTitle || labels[language].method}</h3>
+            <ol class="steps">${section.steps.map(step => `<li>${step}</li>`).join("")}</ol>
+            ${section.note ? `<aside class="note"><strong>${labels[language].note}</strong>${section.note}</aside>` : ""}
+          </div>
+        </section>
+      `).join("");
+
+      document.querySelectorAll(".language-picker button").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.language === language));
+      });
+    }
+
+    document.querySelectorAll(".language-picker button").forEach(button => {
+      button.addEventListener("click", () => render(button.dataset.language));
+    });
+    render("si");
+  </script>
+</body>
+</html>
