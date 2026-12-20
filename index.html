@@ -67,6 +67,36 @@
       font-size: 13px;
     }
     .language-picker button[aria-pressed="true"] { background: #fff6ec; color: var(--wine); font-weight: 700; }
+    .recipe-browser {
+      display: flex;
+      gap: 8px;
+      width: min(1120px, 90%);
+      margin: 18px auto;
+      padding: 10px 0;
+      overflow-x: auto;
+    }
+    .recipe-tab {
+      flex: 0 0 auto;
+      min-height: 42px;
+      padding: 9px 16px;
+      border: 1px solid #dacabd;
+      border-radius: 999px;
+      background: #fffdf9;
+      color: var(--wine);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background .2s, color .2s, border-color .2s, box-shadow .2s;
+    }
+    .recipe-tab:hover { border-color: var(--wine); }
+    .recipe-tab.is-selected,
+    .recipe-tab[aria-selected="true"] {
+      border: 2px solid var(--wine);
+      background: var(--wine);
+      color: white;
+      box-shadow: 0 3px 12px #35171a45;
+      font-weight: 800;
+    }
 
     .hero {
       position: relative;
@@ -82,7 +112,7 @@
       position: absolute;
       inset: 0;
       background: linear-gradient(90deg, #251213c9, #2915146b 55%, #241312a8),
-        url("https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=2000&q=85") center 48% / cover;
+        var(--hero-image, url("https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=2000&q=85")) center 48% / cover;
       content: "";
     }
     .hero-inner { position: relative; width: min(820px, 90%); padding: 70px 0; }
@@ -210,6 +240,22 @@
       .brand-sub { font-size: 8px; }
       .language-picker { gap: 1px; }
       .language-picker button { padding: 6px 8px; font-size: 11px; }
+      .recipe-browser {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        width: 92%;
+        margin: 12px auto;
+        overflow: visible;
+      }
+      .recipe-tab {
+        width: 100%;
+        min-height: 48px;
+        padding: 8px 10px;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.25;
+      }
       .hero { min-height: 470px; }
       main { width: 92%; padding-top: 40px; }
       .section-heading { padding: 20px 18px 14px; }
@@ -236,6 +282,7 @@
       <button type="button" data-language="en" aria-pressed="false">English</button>
     </nav>
   </header>
+  <div class="recipe-browser" id="recipe-tabs" role="tablist" aria-label="Choose recipe"></div>
 
   <section class="hero">
     <div class="hero-inner">
@@ -346,9 +393,72 @@
       en: { ingredients: "Ingredients", method: "Method", note: "Note: " }
     };
 
+    const extraRecipes = {
+      si: {
+        title: "රෙඩ් වෙල්වට් කේක්",
+        description: "මිහිරි රතු වර්ණයෙන් සහ ක්‍රීම් චීස් ෆ්‍රොස්ටින් එකෙන් සකසන රසවත් රෙඩ් වෙල්වට් කේක් එක.",
+        eyebrow: "සුවදවත් කේක් වට්ටෝරුව",
+        start: "වට්ටෝරුව බලන්න ↓",
+        intro: "පියවරෙන් පියවර රෙඩ් වෙල්වට් කේක් බේට්ටි එක සහ බටර් මිල්ක් එක සකස් කර ක්‍රීම් චීස් ෆ්‍රොස්ටින් සමඟ සැකසන්න.",
+        quick: "වට්ටෝරුව ගැන",
+        facts: [["🎂", "කේක් බැටර්", "පිටි 225g"], ["🔥", "බේක් කිරීම", "උෂ්ණත්වය සහ කාලය අවශ්‍ය පරිදි සකසන්න"], ["🧁", "ෆ්‍රොස්ටින්", "බටර් සහ ක්‍රීම් චීස්"]],
+        tipTitle: "රසවත් ප්‍රතිඵලයක් සඳහා",
+        tip: "කේක් එක සම්පූර්ණයෙන් නිවාගෙන ෆ්‍රොස්ටින් කරන්න. එමෙන්ම රතු කලරින් සුදුසුම මාත්‍රාවක් පමණක් භාවිතා කරන්න.",
+        finishTitle: "සැන්ඩ්විච් කේක් එක සකස් කරන්න",
+        finish: "ෆ්‍රොස්ටින් එකෙන් කේක් ෂීට් එක දෙකට හෝ පටල ලෙස සැකසීමෙන් රසවත් රෙඩ් වෙල්වට් කේක් එක රසවිඳින්න.",
+        sections: [
+          { title: "කේක් එක සාදා ගැනීම", subtitle: "Red Velvet Cake Batter", photo: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=1100&q=80", ingredients: ["පිටි 225g", "කොකෝවා පවුඩර් 25g", "බේකින් පවුඩර් තේ හැඳි 2", "බිත්තර 4", "කුඩු කරගත් සීනි 200g", "ෆ්‍රෙෂ් මිල්ක් 200ml", "වැනිලා තේ හැඳි 2", "රතු කලරින් තේ හැඳි 2", "කිරි පිටි 50g", "සන්ෆ්ලවර් හෝ වෙජිටබල් ඔයිල් 50ml", "ස්වල්පයක් ලුණු"], steps: ["පිටි, බේකින් පවුඩර් සහ කොකෝවා පවුඩර් හලාගන්න.", "බිත්තර 4 එකින් එක දමමින් හොඳින් බීට් කරන්න.", "එයට කුඩු කරගත් සීනි 200g එකතු කර බීට් කරන්න.", "වැනිලා, තැලීමේ ඔයිල් 50ml සහ රතු කලරින් තේ හැඳි 2ක් එකතු කරන්න.", "කිරි පිටි 50g එකතු කර හොඳින් කවලම් කරන්න.", "හලාගත් පිටි මිශ්‍රණය ටික ටික එකතු කර කැටි නොවී හොඳින් කලවම් කරන්න."], methodTitle: "සාදා ගන්නා ආකාරය" },
+          { title: "බටර් මිල්ක් එක සාදා ගැනීම", subtitle: "Butter Milk Mixture", photo: "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=1100&q=80", ingredients: ["බටර් 250g", "ෆ්‍රෙෂ් මිල්ක් 200ml", "වැනිලා තේ හැඳි 2"], steps: ["බටර් 250g සහ ෆ්‍රෙෂ් මිල්ක් 200ml ලිපේ හෝ double boil වලින් මතු කර රත් කරන්න.", "මෙම බටර් මිල්ක් මිශ්‍රණය කේක් බැටර්ට දමා හොඳින් කවලම් කරන්න.", "වැනිලා තේ හැඳි 2ක් එකතු කර හොඳින් මිශ්‍ර කරන්න."], methodTitle: "සාදා ගන්නා ආකාරය" },
+          { title: "ක්‍රීම් චීස් ෆ්‍රොස්ටින්", subtitle: "Cream Cheese Frosting", photo: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1100&q=80", ingredients: ["බටර් 125g", "අයිසින් ෂුගර් 650g", "ක්‍රීම් චීස් 100g", "වැනිලා තේ හැඳි 2", "චොකලට් චිප්ස් හෝ කජු (අමතර)"], steps: ["බටර් 125g ක්‍රීම් වන තුරු බීට් කරන්න.", "ක්‍රීම් චීස් 100g එකතු කර නැවත බීට් කරන්න.", "අයිසින් ෂුගර් 650g ටික ටික දමා බටර් අයිසින් ක්‍රීම් එකක් වී සෑදෙනතුරු බීට් කරන්න.", "වැනිලා තේ හැඳි 2ක් එකතු කර හොඳින් මිශ්‍ර කරන්න.", "අවශ්‍ය නම් ෆ්‍රොස්ටින් එකට චොකලට් චිප්ස් හෝ කජු එකතු කරන්න."], methodTitle: "සාදා ගන්නා ආකාරය" }
+        ]
+      },
+      en: {
+        title: "Red Velvet Cake",
+        description: "A soft red velvet cake with rich cream cheese frosting.",
+        eyebrow: "Classic cake recipe",
+        start: "Explore the recipe ↓",
+        intro: "Prepare the red velvet cake batter, butter-milk mixture and cream cheese frosting step by step.",
+        quick: "Recipe at a glance",
+        facts: [["🎂", "Cake batter", "225g flour"], ["🧁", "Frosting", "Butter and cream cheese"], ["🎨", "Colour", "2 tsp red colouring"]],
+        tipTitle: "For the best result",
+        tip: "Cool the cake completely before frosting and use red colouring gradually.",
+        finishTitle: "Ready to assemble",
+        finish: "Sandwich the cake layers with cream cheese frosting and decorate as you wish.",
+        sections: [
+          { title: "Cake Batter", subtitle: "Red velvet cake base", photo: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=1100&q=80", ingredients: ["225g flour", "25g cocoa powder", "2 tsp baking powder", "4 eggs", "200g caster sugar", "200ml fresh milk", "2 tsp vanilla", "2 tsp red colouring", "50g milk powder", "50ml sunflower or vegetable oil", "Pinch of salt"], steps: ["Sift the flour, baking powder and cocoa powder together.", "Beat the eggs one at a time.", "Add 200g caster sugar and beat until creamy.", "Mix in vanilla, oil and red colouring.", "Add milk powder and combine.", "Fold in the sifted dry ingredients gradually until smooth."], methodTitle: "Method" },
+          { title: "Butter-Milk Mixture", subtitle: "Warm butter and milk mixture", photo: "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=1100&q=80", ingredients: ["250g butter", "200ml fresh milk", "2 tsp vanilla"], steps: ["Heat the butter and milk over low heat or use a double boiler.", "Pour the warm mixture into the cake batter and mix well.", "Stir in 2 tsp vanilla."], methodTitle: "Method" },
+          { title: "Cream Cheese Frosting", subtitle: "Smooth cream cheese frosting", photo: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1100&q=80", ingredients: ["125g butter", "650g icing sugar", "100g cream cheese", "2 tsp vanilla", "Chocolate chips or cashews optional"], steps: ["Beat 125g butter until creamy.", "Add 100g cream cheese and beat again.", "Add icing sugar gradually until thick and creamy.", "Mix in 2 tsp vanilla.", "Fold in chocolate chips or cashews if desired."], methodTitle: "Method" }
+        ]
+      },
+      ta: {
+        title: "ரெட் வெல்வெட் கேக்",
+        description: "க்ரீம் சீஸ் ஃப்ராஸ்டிங் சேர்த்த மென்மையான ரெட் வெல்வெட் கேக்.",
+        eyebrow: "சிறப்பு கேக் செய்முறை",
+        start: "செய்முறையைப் பார்க்க ↓",
+        intro: "கேக் கலவை, வெண்ணெய்-பால் கலவை மற்றும் க்ரீம் சீஸ் ஃப்ராஸ்டிங் படிப்படியாகத் தயாரிக்கவும்.",
+        quick: "செய்முறை விவரம்",
+        facts: [["🎂", "கேக் கலவை", "225g மைதா"], ["🧁", "ஃப்ராஸ்டிங்", "வெண்ணெய், க்ரீம் சீஸ்"], ["🎨", "நிறம்", "2 தேக்கரண்டி சிவப்பு நிறம்"]],
+        tipTitle: "சிறந்த சுவைக்கான குறிப்பு",
+        tip: "கேக்கை முழுமையாக ஆறவிட்டு ஃப்ராஸ்டிங் செய்யவும்.",
+        finishTitle: "அடுக்கத் தயார்",
+        finish: "கேக் அடுக்குகளுக்கு இடையில் க்ரீம் சீஸ் ஃப்ராஸ்டிங் வைத்து அலங்கரிக்கவும்.",
+        sections: [
+          { title: "கேக் கலவை", subtitle: "Red velvet cake base", photo: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=1100&q=80", ingredients: ["225g மைதா", "25g கோகோ பவுடர்", "2 தேக்கரண்டி பேக்கிங் பவுடர்", "4 முட்டைகள்", "200g சர்க்கரை", "200ml பால்", "2 தேக்கரண்டி வெண்ணிலா", "2 தேக்கரண்டி சிவப்பு நிறம்", "50g பால் பவுடர்", "50ml எண்ணெய்"], steps: ["மைதா, பேக்கிங் பவுடர், கோகோ பவுடரைச் சலிக்கவும்.", "முட்டைகளை ஒன்றொன்றாக அடிக்கவும்.", "சர்க்கரை சேர்த்து கிரீமியாக அடிக்கவும்.", "வெண்ணிலா, எண்ணெய் மற்றும் சிவப்பு நிறம் சேர்க்கவும்.", "பால் பவுடர் சேர்த்து கலக்கவும்.", "சலித்த மைதா கலவையைச் சிறிது சிறிதாக சேர்த்து மென்மையாக்கவும்."], methodTitle: "செய்முறை" },
+          { title: "வெண்ணெய்-பால் கலவை", subtitle: "Warm butter milk mixture", photo: "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=1100&q=80", ingredients: ["250g வெண்ணெய்", "200ml பால்", "2 தேக்கரண்டி வெண்ணிலா"], steps: ["வெண்ணெய் மற்றும் பாலைக் குறைந்த தீயில் அல்லது double boiler-ல் சூடாக்கவும்.", "சூடான கலவையை கேக் கலவையில் ஊற்றி நன்றாகக் கலக்கவும்.", "வெண்ணிலா சேர்க்கவும்."], methodTitle: "செய்முறை" },
+          { title: "க்ரீம் சீஸ் ஃப்ராஸ்டிங்", subtitle: "Cream cheese frosting", photo: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1100&q=80", ingredients: ["125g வெண்ணெய்", "650g ஐசிங் சுகர்", "100g க்ரீம் சீஸ்", "2 தேக்கரண்டி வெண்ணிலா", "சாக்லேட் சிப்ஸ் அல்லது முந்திரி"], steps: ["வெண்ணெயை கிரீமியாக அடிக்கவும்.", "க்ரீம் சீஸ் சேர்த்து மீண்டும் அடிக்கவும்.", "ஐசிங் சுகரை சிறிது சிறிதாகச் சேர்த்து கெட்டியான கிரீமாக அடிக்கவும்.", "வெண்ணிலா சேர்க்கவும்.", "தேவையெனில் சாக்லேட் சிப்ஸ் அல்லது முந்திரி சேர்க்கவும்."], methodTitle: "செய்முறை" }
+        ]
+      }
+    };
+
+    let activeRecipeId = "chocolate";
+
     function render(language) {
-      const recipe = recipes[language];
-      document.documentElement.lang = recipe.lang;
+      const recipe = activeRecipeId === "redvelvet" ? extraRecipes[language] : recipes[language];
+      document.documentElement.lang = language;
+      const heroPhoto = activeRecipeId === "redvelvet"
+        ? extraRecipes[language].sections[0].photo
+        : recipes[language].sections[0].photo;
+      document.querySelector(".hero").style.setProperty("--hero-image", `url("${heroPhoto}")`);
       document.title = `${recipe.title} | THE QUEEN OF CAKE'S ACADEMY`;
       document.getElementById("eyebrow").textContent = recipe.eyebrow;
       document.getElementById("page-title").textContent = recipe.title;
@@ -388,9 +498,38 @@
     }
 
     document.querySelectorAll(".language-picker button").forEach(button => {
-      button.addEventListener("click", () => render(button.dataset.language));
+      button.addEventListener("click", () => {
+        render(button.dataset.language);
+        renderRecipeTabs();
+      });
     });
+
+    function renderRecipeTabs() {
+      const language = document.documentElement.lang || "si";
+      const tabs = [
+        { id: "chocolate", title: language === "ta" ? "சாக்லேட் டெசர்ட் கேக்" : language === "en" ? "Chocolate Dessert Cake" : "චොකලට් ඩෙසර්ට් කේක්" },
+        { id: "redvelvet", title: extraRecipes[language].title }
+      ];
+      document.getElementById("recipe-tabs").innerHTML = tabs.map(tab =>
+        `<button type="button" class="recipe-tab${tab.id === activeRecipeId ? " is-selected" : ""}" role="tab" data-recipe-id="${tab.id}" aria-selected="${tab.id === activeRecipeId}">${tab.title}</button>`
+      ).join("");
+      document.querySelectorAll(".recipe-tab").forEach(button => {
+        button.addEventListener("click", () => {
+          activeRecipeId = button.dataset.recipeId;
+          document.querySelectorAll(".recipe-tab").forEach(tab => {
+            const selected = tab.dataset.recipeId === activeRecipeId;
+            tab.classList.toggle("is-selected", selected);
+            tab.setAttribute("aria-selected", String(selected));
+          });
+          render(document.documentElement.lang);
+          renderRecipeTabs();
+          document.getElementById("recipe").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    }
+
     render("si");
+    renderRecipeTabs();
   </script>
 </body>
 </html>
